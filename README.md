@@ -1,0 +1,1 @@
+warning do not download here is the website link to play it public servers work new map and player model when on website on vr click enter vr and click allow enter vr to enter the game press oculus button when done if you like the game please keep it as a short cut to play it more
