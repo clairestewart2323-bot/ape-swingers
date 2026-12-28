@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ape Swingers Update 6</title>
+<title>Ape Swingers Update 7</title>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 body{margin:0;overflow:hidden;background:#141a3d;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -10,7 +10,7 @@ input{font-size:16px;padding:8px;width:38%;border-radius:12px;border:0}
 button{font:20px "Luckiest Guy",Impact,sans-serif;border:0;border-radius:30px;padding:12px 22px;margin:4px;background:#fff;color:#141a3d}
 #enter{background:#ffd23f;font-size:30px}
 </style></head><body>
-<div id="menu"><h1>Ape Swingers</h1><b>Update 6</b><p>Enter VR to play the game</p>
+<div id="menu"><h1>Ape Swingers</h1><b>Update 7</b><p>Enter VR to play the game</p>
 <div><button data-c="fur">Fur</button><button data-c="hat">Hat</button><button data-c="face">Glasses</button></div>
 <button id="enter" disabled>Checking for headset…</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -135,7 +135,7 @@ function move(dt){
   const push=V(0,0,0);let n=0;
   camera.getWorldPosition(head);
   for(const h of ctr){
-    h.grip.getWorldPosition(h.p);h.p.sub(head).multiplyScalar(1.5).add(head);
+    h.grip.getWorldPosition(h.p);h.p.sub(head).multiplyScalar(1.5).add(head);h.p.copy(wall(head,h.p,.02));
     if(h.anchor){const d=h.p.clone().sub(h.anchor);if((!h.held&&d.dot(h.n)>.008)||d.length()>.7)h.anchor=null}
     if([0,1].some(i=>lost[i]&&ctr[side(i?'right':'left')]===h))h.anchor=null;else if(!h.anchor)h.anchor=touch(h.p,.09,h.n)||null;
     if(h.anchor){push.add(h.anchor).sub(h.p);n++}
@@ -247,7 +247,7 @@ function get(d){
   if(d.mod)return moderate(d);
   if(d.it!==undefined&&!host)netIt=d.it;
   if(!nums(d.h,3)||!nums(d.q,4)||!nums(d.l,3)||!nums(d.r,3))return;
-  let o=others[d.id];const n=(d.k=='55B'&&TITLES[d.ti]?TITLES[d.ti]+' ':'')+(clean(d.n)||'APE');
+  let o=others[d.id];const n=(d.k=='55B'&&TITLES[d.ti]?TITLES[d.ti]+' ':d.og?'OG ':'')+(clean(d.n)||'APE');
   if(!o){o=others[d.id]={a:ape()};extras(o.a)}
   if(o.name!==n){scene.remove(o.tag);o.tag=nameTag(n);o.name=n}
   o.d=d;o.seen=Date.now();
@@ -255,7 +255,7 @@ function get(d){
 }
 setInterval(()=>{
   for(const id in others)if(Date.now()-others[id].seen>8000)drop(id);
-  send({id:myId,n:name,c:[cos.fur,cos.hat,cos.face],h:me.head.position.toArray(),q:me.head.quaternion.toArray(),l:me.hands[0].position.toArray(),r:me.hands[1].position.toArray(),it:host?netIt:undefined,s:stick,ti:title,k:owner?'55B':0,x:[lost[0]>0,lost[1]>0],f:me.f});
+  send({id:myId,n:name,c:[cos.fur,cos.hat,cos.face],h:me.head.position.toArray(),q:me.head.quaternion.toArray(),l:me.hands[0].position.toArray(),r:me.hands[1].position.toArray(),it:host?netIt:undefined,s:stick,ti:title,k:owner?'55B':0,x:[lost[0]>0,lost[1]>0],f:me.f,og});
 },66);
 
 // the computer
@@ -405,7 +405,7 @@ play=(dt,time)=>{
   banSign.visible=showing;
   if(showing)banSign.write(['BANNED',left?timeText(left)+' left':'1d 0h 0m left',left?'':'(preview)'],'#a3121f');
   if(preview>0){preview-=real;if(preview<=0){pub=0;press0('PUBLIC')}}
-  const text=owner?TITLES[title]:'';
+  const text=owner&&title?TITLES[title]:og?'OG':'';
   if(text!==tagText){scene.remove(myTag);myTag=text?nameTag(text+' '+name):null;tagText=text}
   if(myTag)myTag.position.copy(me.head.position).y+=.55;
   for(const id in others){const o=others[id];giveStick(o.a,o.d.k=='55B'?o.d.s:0,V(...o.d.r))}
@@ -578,6 +578,85 @@ function phone(dt,time){
   [-1,1].forEach((s,i)=>ctr[i].p.set(s*.35,-.4,-.55).applyAxisAngle(V(0,1,0),yaw).add(head));
   pose(me,head,quat,ctr[0].p,ctr[1].p);play(dt,time);
 }
+// UPDATE 7: solid walls, PC, pull mode, physics cubes, OG machine
+function wall(from,to,r){
+  const d=to.clone().sub(from),len=d.length();if(len<.001||len>3)return to;
+  const ray=new T.Ray(from,d.divideScalar(len)),hit=V();let out=to.clone();
+  for(const s of solids){
+    const b=s.clone().expandByScalar(r);if(b.containsPoint(from)||!ray.intersectBox(b,hit)||hit.distanceTo(from)>out.distanceTo(from)+.001)continue;
+    for(const a of['x','y','z']){if(Math.abs(hit[a]-b.min[a])<1e-4&&out[a]>b.min[a])out[a]=b.min[a]-.001;if(Math.abs(hit[a]-b.max[a])<1e-4&&out[a]<b.max[a])out[a]=b.max[a]+.001}
+  }
+  return out;
+}
+const lastBody=V();
+function solidFix(){
+  rig.updateMatrixWorld(true);camera.getWorldPosition(head);
+  const b=head.clone();b.y-=.45;const ok=wall(lastBody,b,.18);
+  if(ok.distanceTo(b)>.002){rig.position.add(ok.clone().sub(b));vel.x*=.3;vel.z*=.3}
+  lastBody.copy(ok);
+}
+const move7=move;move=dt=>{move7(dt);solidFix()};
+const phone7=phone;phone=(dt,time)=>{phone7(dt,time);solidFix();cubesStep(dt)};
+// physics cubes and the OG machine
+let og=read('apeog',false),fed=read('apefed',0);
+const CUBES=[[-3,11],[3,12],[0,15],[-10,13],[10,11],[6,17]];
+const cubes=CUBES.map(([x,z])=>({m:mesh(new T.BoxGeometry(.25,.25,.25),0x33e0ff,x,.5,z),v:V(),home:V(x,1,z),hand:null,wait:0}));
+box(4.6,.6,5.8,1,1.2,1,mat(0x5b4b8a));mesh(new T.BoxGeometry(.6,.05,.6),0x111111,4.6,1.23,5.8);
+const meter=panel(1,.5,scene,4.6,2,6.2);meter.rotation.y=Math.PI;
+const meterText=()=>meter.write([og?'OG UNLOCKED':'OG MACHINE',og?'':'Cubes '+fed+'/3'],'#2a1d55');meterText();
+function cubesStep(dt){
+  for(const c of cubes){
+    if(c.wait>0){c.wait-=dt;c.m.visible=false;if(c.wait<=0){c.m.position.copy(c.home);c.v.set(0,0,0);c.m.visible=true}continue}
+    const p=c.m.position;
+    if(c.hand){const to=wall(p,c.hand.p,.1);c.v.copy(to).sub(p).divideScalar(Math.max(dt,.01)).clampLength(0,9);p.copy(to)}
+    else{c.v.y-=9.8*dt;const to=wall(p,p.clone().addScaledVector(c.v,dt),.125);const n=V(),q=touch(to,.125,n);
+      if(q){to.copy(q);const into=c.v.dot(n);if(into<0)c.v.addScaledVector(n,-1.4*into);c.v.multiplyScalar(.9)}
+      p.copy(to);c.m.rotation.x+=c.v.z*dt*2;c.m.rotation.z-=c.v.x*dt*2}
+    if(p.y<-5){p.copy(c.home);c.v.set(0,0,0)}
+    if(Math.hypot(p.x-4.6,p.z-5.8)<.85&&p.y<2.2){c.hand=null;c.wait=15;fed++;if(fed>=3)og=true;save('apefed',fed);save('apeog',og);meterText()}
+  }
+}
+const play7=play;
+play=(dt,time)=>{
+  play7(dt,time);
+  if(renderer.xr.isPresenting){
+    for(const h of ctr){const mine=cubes.find(c=>c.hand===h);
+      if(!h.held){if(mine)mine.hand=null}else if(!mine){const c=cubes.find(c=>!c.hand&&c.wait<=0&&c.m.position.distanceTo(h.p)<.35);if(c)c.hand=h}}
+    cubesStep(dt);
+  }
+};
+function grabCube(){
+  const held=cubes.find(c=>c.hand===ctr[1]);if(held){held.hand=null;return}
+  const c=cubes.find(c=>c.wait<=0&&c.m.position.distanceTo(head)<1.8);if(c)c.hand=ctr[1];
+}
+// PC controls
+const down={};let pc7=false;
+const keysToJoy=()=>{if(!pc7||!mobile)return;joy={id:-1,x:0,y:0,dx:(down.KeyD?1:0)-(down.KeyA?1:0),dy:(down.KeyS?1:0)-(down.KeyW?1:0)}};
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||!mobile)return;down[e.code]=true;keysToJoy();if(e.code=='Space'){jump=true;e.preventDefault()}if(e.code=='KeyE'&&!e.repeat)grabCube()});
+addEventListener('keyup',e=>{down[e.code]=false;keysToJoy()});
+const touchDown=ui.onpointerdown;
+ui.onpointerdown=e=>{if(e.target!==ui)return;if(e.pointerType=='mouse')look={id:e.pointerId,x:e.clientX,y:e.clientY};else touchDown(e)};
+const addButton=(text,parent,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.insertBefore(b,parent===$('menu')?$('enter'):null);return b};
+addButton('Play on PC (WASD, mouse, Space, E)',$('menu'),()=>{pc7=true;ph.onclick()});
+const gb=addButton('GRAB',ui,grabCube);gb.style.cssText='position:absolute;right:24px;bottom:130px';
+// pull mode
+let pulling=false,pulled=null;const stretch=[V(.5,1,-1),V(-.5,1,-1)],rest=stretch.map(v=>v.clone()),caster=new T.Raycaster();
+const done=addButton('Done',document.body,()=>{pulling=false;done.style.display='none';$('menu').style.display=''});
+done.style.cssText='position:fixed;top:12px;right:12px;display:none';
+addButton('Pull body parts',$('menu'),()=>{pulling=true;$('menu').style.display='none';done.style.display=''});
+const canvas3=renderer.domElement;canvas3.style.touchAction='none';
+canvas3.addEventListener('pointerdown',e=>{
+  if(!pulling)return;
+  caster.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera);
+  const i=[0,1].find(i=>!lost[i]&&caster.intersectObjects([me.arms[i],me.hands[i]],true).length);
+  if(i!==undefined)pulled={i,x:e.clientX,y:e.clientY};
+});
+addEventListener('pointermove',e=>{
+  if(!pulled)return;const dx=(e.clientX-pulled.x)/200,dy=(pulled.y-e.clientY)/200,i=pulled.i;
+  stretch[i].copy(rest[i]).add(V(dx,dy,0));
+  if(Math.hypot(dx,dy)>.6){lost[i]=8;splat(me.arms[i].position);splat(me.body.position);prop.position.copy(stretch[i]);stretch[i].copy(rest[i]);pulled=null}
+});
+addEventListener('pointerup',()=>{if(pulled){stretch[pulled.i].copy(rest[pulled.i]);pulled=null}});
 const clock=new T.Clock();
 renderer.setAnimationLoop(()=>{
   const dt=Math.max(.001,Math.min(clock.getDelta(),.05)),time=clock.elapsedTime,vr=renderer.xr.isPresenting;
@@ -587,9 +666,9 @@ renderer.setAnimationLoop(()=>{
     for(const p of pads){const on=ctr.some(h=>h.p.distanceTo(p.o.position)<.22);if(on&&!p.down)change(p.k);p.down=on}
   }else if(mobile)phone(dt,time);
   else{
-    camera.position.set(Math.sin(time*.4)*1.2,1.7,1.4);camera.lookAt(0,.9,-1.2);
-    pose(me,V(0,1.5,-1.2),new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI),V(.5,1,-1),V(-.5,1,-1));
-    play(0,time);
+    camera.position.set(pulling?0:Math.sin(time*.4)*1.2,pulling?1.4:1.7,pulling?1:1.4);camera.lookAt(0,.9,-1.2);
+    pose(me,V(0,1.5,-1.2),new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI),stretch[0],stretch[1]);
+    play(0,time);gore(dt);cubesStep(dt);
   }
   renderer.render(scene,camera);
 });
