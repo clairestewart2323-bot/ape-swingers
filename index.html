@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ape Swingers Update 8</title>
+<title>Ape Swingers Update 9</title>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 body{margin:0;overflow:hidden;background:#141a3d;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -10,7 +10,7 @@ input{font-size:16px;padding:8px;width:38%;border-radius:12px;border:0}
 button{font:20px "Luckiest Guy",Impact,sans-serif;border:0;border-radius:30px;padding:12px 22px;margin:4px;background:#fff;color:#141a3d}
 #enter{background:#ffd23f;font-size:30px}
 </style></head><body>
-<div id="menu"><h1>Ape Swingers</h1><b>Update 8</b><p>Enter VR to play the game</p>
+<div id="menu"><h1>Ape Swingers</h1><b>Update 9</b><p>Enter VR to play the game</p>
 <div><button data-c="fur">Fur</button><button data-c="hat">Hat</button><button data-c="face">Glasses</button></div>
 <button id="enter" disabled>Checking for headset…</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -108,9 +108,7 @@ mirror.onBeforeRender=function(...a){const was=me.head.visible;me.head.visible=t
 
 function label(text,w,x,y,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#ffd23f';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText(text,128,46);
   mesh(new T.PlaneGeometry(w,w/4),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}),x,y,z)}
-const pads=[['fur','FUR',-1.75],['hat','HAT',1.55],['face','GLASSES',1.95]].map(([k,n,x])=>{
-  const o=mesh(new T.BoxGeometry(.25,.25,.15),0xff6a00,x,1,-2.9);label(n,.4,x,1.25,-2.9);return{k,o,down:false}});
-label('TOUCH TO CHANGE',1.6,0,2.65,-3.1);
+const pads=[];
 
 const bots=[].map(i=>{const a=ape();dress(a,{fur:i+3,hat:i+1,face:i%3});a.pos=V((i-1)*6,1,-9);a.i=i;return a});
 let it=0,cool=5,turned=false;const vel=V(0,0,0);
@@ -345,19 +343,14 @@ function moderate(d){
   else leave('KICKED');
   travel(0);
 }
-// city map
-const windows=noise('#39415e',['#ffd86b','#232a44','#8ecbff'],2);
-box(70,-.5,0,44,1,44,noise('#4a4d57',['#5a5e69','#3c3f48'],20));
-for(const[x,z,h]of[[-12,-12,6],[0,-14,9],[12,-11,5],[-14,2,8],[13,3,7],[-9,13,4],[4,12,6],[-5,-4,2],[6,-3,3.5]])box(70+x,h/2,z,4,h,4,windows);
-for(const[x,z,w,d]of[[48,0,1,44],[92,0,1,44],[70,-22,44,1],[70,22,44,1]])box(x,4,z,w,8,d,windows);
 const portal=(x,z,text)=>{mesh(new T.CylinderGeometry(.8,.8,.08,24),new T.MeshBasicMaterial({color:0x9b5cff}),x,.05,z);label(text,1.4,x,1.6,z)};
-portal(-3.5,0,'CITY');portal(70,0,'LOBBY');
+
 function travel(to){
-  cityX=to;loading=1.8;loadSign.write([to==70?'Loading city...':to==-140?'Loading codes room...':to?'Loading lab...':'Loading lobby...'],'#141a3d');
+  cityX=to;loading=1.8;loadSign.write([to==-140?'Loading codes room...':to==140?'Loading vent...':to?'Loading lab...':'Loading lobby...'],'#141a3d');
   rig.position.set(to?to+2:0,0,to?2:0);vel.set(0,0,0);ctr.forEach(h=>h.anchor=null);
 }
 // speed boost pads
-const pads2=[[3.5,1],[-2,-9],[74,5],[64,-7]].map(([x,z])=>{mesh(new T.BoxGeometry(1,.06,1),new T.MeshBasicMaterial({color:0x2affd5}),x,.04,z);label('SPEED',.8,x,1,z);return V(x,0,z)});
+const pads2=[[3.5,1],[-2,-9]].map(([x,z])=>{mesh(new T.BoxGeometry(1,.06,1),new T.MeshBasicMaterial({color:0x2affd5}),x,.04,z);label('SPEED',.8,x,1,z);return V(x,0,z)});
 // sticks
 function giveStick(a,kind,p){
   if(!a.stick){a.stick=mesh(new T.CylinderGeometry(.035,.035,.7,8),new T.MeshBasicMaterial(),0,0,0,a.g);a.tip=V()}
@@ -411,7 +404,7 @@ play=(dt,time)=>{
   if(myTag)myTag.position.copy(me.head.position).y+=.55;
   for(const id in others){const o=others[id];giveStick(o.a,o.d.k=='55B'?o.d.s:0,V(...o.d.r))}
   if((renderer.xr.isPresenting||mobile)&&loading<=0){
-    if(Math.hypot(head.x-(cityX?cityX:-3.5),head.z)<.8&&head.y<2)travel(cityX?0:70);
+    if(cityX&&Math.hypot(head.x-cityX,head.z)<.8&&head.y<2)travel(0);
     if(pads2.some(p=>Math.hypot(head.x-p.x,head.z-p.z)<.9&&head.y<2))boost=8;
   }
 };
@@ -761,6 +754,130 @@ play=(dt,time)=>{
   }
 };
 refresh();
+const myRow=button('',.8,.17,board,-.8,.68,0);setInterval(()=>myRow.say(name+' (YOU)','#9dffb0'),600);
+const play9=play;play=(dt,time)=>{play9(dt,time);if(!renderer.xr.isPresenting)giveStick(me,stick,me.hands[1].position)};
+// APE CAMERA
+let rec=null,r2=null,bDown=false,mode=0,holder=null,frame=0;
+const MODES=['HANDHELD','SELFIE','FIRST PERSON'],cam2=new T.PerspectiveCamera(70,16/9,.05,200);
+const ac=new T.Group();ac.position.set(3.1,.9,.65);ac.rotation.y=-Math.PI/2;scene.add(ac);
+const part=(g,c,x,y,z)=>mesh(g,c,x,y,z,ac),cube=(w,h,d,c,x,y,z)=>part(new T.BoxGeometry(w,h,d),c,x,y,z);
+const tube=(r,l,c,x,y,z)=>{const m=part(new T.CylinderGeometry(r,r,l,28),c,x,y,z);m.rotation.x=Math.PI/2;return m};
+cube(.44,.27,.1,0x23262f,0,0,0);cube(.46,.04,.11,0xffd23f,0,.135,0);cube(.46,.04,.11,0xffd23f,0,-.135,0);
+for(const s of[-1,1]){part(new T.CylinderGeometry(.04,.04,.29,16),0x8a5530,s*.245,0,0);part(new T.SphereGeometry(.045,12,8),0x8a5530,s*.245,.17,0).scale.y=.7}
+tube(.095,.05,0xffd23f,.09,0,-.07);tube(.08,.07,0x0d0d0d,.09,0,-.085);tube(.05,.01,new T.MeshBasicMaterial({color:0x3da9fc}),.09,0,-.122);
+tube(.012,.005,new T.MeshBasicMaterial({color:0xffffff}),.108,.02,-.129);
+const tally=part(new T.SphereGeometry(.018,10,8),new T.MeshBasicMaterial({color:0x550000}),.18,.175,0);
+const brand=button('APE CAMERA',.19,.05,ac,-.11,.04,-.052,null,'#ffd23f');brand.rotation.y=Math.PI;
+const screenCanvas=document.createElement('canvas');screenCanvas.width=320;screenCanvas.height=180;
+const pen=screenCanvas.getContext('2d'),screenTex=new T.CanvasTexture(screenCanvas);
+pen.fillStyle='#10121a';pen.fillRect(0,0,320,180);
+part(new T.PlaneGeometry(.36,.2025),new T.MeshBasicMaterial({map:screenTex}),0,.005,.052);
+part(new T.PlaneGeometry(.18,.101),new T.MeshBasicMaterial({map:screenTex}),-.11,-.055,-.052).rotation.y=Math.PI;
+const recKey=button('RECORD',.19,.06,ac,-.11,-.19,.02,record,'#ff5a5a');
+const modeKey=button(MODES[0],.21,.06,ac,.11,-.19,.02,()=>{holder=null;mode=(mode+1)%3;place();signs()});
+function signs(){recKey.say(rec?'STOP':'RECORD');modeKey.say(MODES[mode]);tally.material.color.set(rec?0xff2222:0x550000);if(recUi)recUi.textContent=rec?'STOP (R)':'REC (R)'}
+function place(){
+  if(mode==0){camera.getWorldPosition(ac.position);const f=camera.getWorldDirection(V()).setY(0).normalize();ac.position.addScaledVector(f,.8);ac.lookAt(ac.position.clone().sub(f))}
+}
+let recUi=null;
+function record(){
+  if(rec){rec.stop();rec=null;signs();return}
+  if(!window.MediaRecorder){note='CANNOT RECORD HERE';return}
+  if(!r2){r2=new T.WebGLRenderer({preserveDrawingBuffer:true});r2.setSize(640,360)}
+  if(!r2.domElement.captureStream){note='CANNOT RECORD HERE';return}
+  const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[];
+  rec=new MediaRecorder(r2.domElement.captureStream(24),type?{mimeType:type}:{});
+  rec.ondataavailable=e=>parts.push(e.data);
+  rec.onstop=()=>{const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(parts,{type:type||'video/webm'}));a.download='ape-camera-'+Date.now()+(type=='video/mp4'?'.mp4':'.webm');a.textContent='SAVE VIDEO';
+    a.style.cssText='position:fixed;top:60px;right:12px;z-index:20;background:#6fe08a;color:#000;padding:12px;border-radius:20px';
+    document.body.appendChild(a);a.click();note='VIDEO SAVED OR ON THE PAGE'};
+  rec.start(1000);signs();
+}
+recUi=addButton('REC (R)',ui,record);recUi.style.cssText='position:absolute;left:12px;top:70px';
+addButton('HOLD CAMERA',ui,()=>{holder=holder=='view'?null:'view';mode=0;signs()}).style.cssText='position:absolute;left:12px;top:128px';
+addButton('CAMERA MODE',ui,()=>modeKey.fn()).style.cssText='position:absolute;left:12px;top:186px';
+addEventListener('keydown',e=>{if(e.code=='KeyR'&&!e.repeat&&mobile&&e.target.tagName!='INPUT')record()});
+const play10=play;
+play=(dt,time)=>{
+  play10(dt,time);
+  if(renderer.xr.isPresenting){
+    for(const s of renderer.xr.getSession().inputSources)if(s.handedness=='right'&&s.gamepad){const b=!!s.gamepad.buttons[5]?.pressed;if(b&&!bDown)record();bDown=b}
+    for(const h of ctr){
+      if(!h.held){if(holder===h)holder=null}
+      else if(!holder&&!h.had&&h.p.distanceTo(ac.position)<.4){holder=h;mode=0;signs()}
+      h.had=h.held;
+    }
+    if(holder&&holder!='view'){ac.position.copy(holder.p);holder.grip.getWorldQuaternion(ac.quaternion)}
+  }
+  const eye=camera.getWorldPosition(V()),f=camera.getWorldDirection(V());
+  if(holder=='view'){ac.position.copy(eye).addScaledVector(f,.75);ac.position.y-=.1;camera.getWorldQuaternion(ac.quaternion)}
+  if(mode==1){const flat=f.clone().setY(0).normalize();ac.position.copy(eye).addScaledVector(flat,1.5);ac.position.y+=.1;ac.lookAt(ac.position.clone().add(flat))}
+  if(!rec&&!(holder&&r2))return;
+  if(mode==2){cam2.position.copy(eye);camera.getWorldQuaternion(cam2.quaternion)}
+  else{ac.updateMatrixWorld();cam2.position.set(.09,0,-.15).applyMatrix4(ac.matrixWorld);cam2.quaternion.copy(ac.quaternion)}
+  const was=me.head.visible,shownCam=ac.visible;me.head.visible=mode!=2;ac.visible=false;
+  r2.render(scene,cam2);me.head.visible=was;ac.visible=shownCam;
+  if(++frame%3==0){pen.drawImage(r2.domElement,0,0,320,180);screenTex.needsUpdate=true}
+};
+signs();
+// UPDATE 9: mod vents, private-room troll menu, sign
+label('BE THE MONSTER SOON',3,0,2.85,-3.24);
+const VX=140;box(VX,-.5,0,8,1,8,concrete);box(VX,3.1,0,8,.3,8,stone);
+for(const[x,z,w,d]of[[-4,0,.3,8],[4,0,.3,8],[0,-4,8,.3],[0,4,8,.3]])box(VX+x,1.6,z,w,3.2,d,stone);
+lamp(VX,2.92,0);portal(VX,0,'EXIT');
+box(VX,.25,-3.2,2.4,.5,.9,mat(0x3f6fd1));box(VX,.75,-3.6,2.4,.6,.25,mat(0x2e54a3));
+for(const s of[-1,1])box(VX+s*1.3,.45,-3.2,.25,.9,.9,mat(0x2e54a3));
+mesh(new T.BoxGeometry(.06,1.6,1.3),0x050505,5.82,.8,5.6);
+const hatch=mesh(new T.BoxGeometry(.08,1.6,1.3),0x8b9098,5.76,.8,5.6);
+for(let i=0;i<5;i++)mesh(new T.BoxGeometry(.03,.07,1),0x3b3f46,-.055,-.5+i*.25,0,hatch);
+label('MOD VENT',1.1,5.7,2,5.6);scene.children[scene.children.length-1].rotation.y=-Math.PI/2;
+let audio=null,wasOpen=false;
+function creak(){try{audio=audio||new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.type='sawtooth';o.frequency.setValueAtTime(90,t);for(let i=1;i<9;i++)o.frequency.linearRampToValueAtTime(70+(i%2)*90+i*8,t+i*.09);
+  g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.8)}catch(e){}}
+// troll menu: private rooms only, checked by sender and receiver
+const priv=()=>room.startsWith('PRIV-')&&status=='IN '+room;
+let troll='',lagT=0,flingT=0,safeT=0,yDown=false;
+const trollMenu=new T.Group();trollMenu.visible=false;
+const tb=['LAG','KILL','FLING'].map((k,i)=>button(k,.24,.06,trollMenu,0,.07-i*.07,0,()=>{troll=troll==k?'':k;tb.forEach(b=>b.say(b.k,b.k==troll?'#ff8a5a':'#e8e8e8'))}));
+tb.forEach((b,i)=>b.k=['LAG','KILL','FLING'][i]);
+function toggleTroll(){
+  if(!staff())return;if(!priv()){note='TROLLS NEED A PRIVATE ROOM';return}
+  trollMenu.visible=!trollMenu.visible;if(!trollMenu.visible)troll='';
+  if(renderer.xr.isPresenting){ctr[side('left')].grip.add(trollMenu);trollMenu.position.set(.3,.12,-.05)}else{camera.add(trollMenu);trollMenu.position.set(.25,0,-.6)}
+}
+function zap(){
+  if(!troll||!staff()||!priv())return;
+  const id=Object.keys(others).find(id=>ray8.ray.distanceToPoint(others[id].a.body.position)<.5);
+  if(id){send({id:myId,to:id,mod:troll.toLowerCase(),key:'55B'});note=troll+' '+others[id].name}
+}
+[0,1].forEach(i=>{const c=renderer.xr.getController(i);c.addEventListener('selectstart',()=>{if(!ctr[i].held)return;
+  ray8.ray.origin.setFromMatrixPosition(c.matrixWorld);ray8.ray.direction.set(0,0,-1).transformDirection(c.matrixWorld);zap()})});
+addEventListener('pointerup',e=>{if(!mobile||(e.target!==ui&&e.target!==renderer.domElement))return;ray8.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera);zap()});
+const moderate9=moderate;
+moderate=d=>{
+  if(!['lag','kill','fling'].includes(d.mod))return moderate9(d);
+  if(d.key!=='55B'||d.to!==myId||!priv()||safeT>0)return;
+  safeT=10;
+  if(d.mod=='lag')lagT=6;else if(d.mod=='kill')travel(0);else{flingT=2.5;vel.set(Math.random()*4-2,9,Math.random()*4-2);rig.position.y+=.2;ctr.forEach(h=>h.anchor=null)}
+};
+const stutter=()=>lagT>0&&(performance.now()/350|0)%3!=0;
+const move9=move;move=dt=>{if(!stutter())move9(dt)};
+const phone9=phone;phone=(dt,time)=>{const p=rig.position.clone();phone9(dt,time);if(stutter())rig.position.copy(p)};
+addEventListener('keydown',e=>{if(e.code=='KeyY'&&!e.repeat&&e.target.tagName!='INPUT')toggleTroll()});
+addButton('TROLL (Y)',ui,toggleTroll).style.cssText='position:absolute;left:12px;top:244px';
+const play12=play;
+play=(dt,time)=>{
+  play12(dt,time);
+  lagT-=dt;safeT-=dt;if(flingT>0){flingT-=dt;if(flingT<=0)travel(0)}
+  if(!staff()||!priv()){trollMenu.visible=false;troll=''}
+  if(renderer.xr.isPresenting)for(const s of renderer.xr.getSession().inputSources)if(s.handedness=='left'&&s.gamepad){const p=!!s.gamepad.buttons[5]?.pressed;if(p&&!yDown)toggleTroll();yDown=p}
+  const at=camera.getWorldPosition(V()),open=staff()&&cityX==0&&Math.hypot(at.x-5.7,at.z-5.6)<2;
+  if(open&&!wasOpen)creak();wasOpen=open;
+  hatch.position.y+=((open?2.3:.8)-hatch.position.y)*Math.min(1,dt*5);
+  if(open&&loading<=0&&hatch.position.y>1.8&&Math.hypot(at.x-5.7,at.z-5.6)<.9)travel(VX);
+};
 const clock=new T.Clock();
 renderer.setAnimationLoop(()=>{
   const dt=Math.max(.001,Math.min(clock.getDelta(),.05)),time=clock.elapsedTime,vr=renderer.xr.isPresenting;
