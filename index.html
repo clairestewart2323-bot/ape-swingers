@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ape Swingers Update 12</title>
+<title>Ape Swingers Update 14</title>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 body{margin:0;overflow:hidden;background:#141a3d;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -10,7 +10,7 @@ input{font-size:16px;padding:8px;width:38%;border-radius:12px;border:0}
 button{font:20px "Luckiest Guy",Impact,sans-serif;border:0;border-radius:30px;padding:12px 22px;margin:4px;background:#fff;color:#141a3d}
 #enter{background:#ffd23f;font-size:30px}
 </style><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"></head><body>
-<div id="menu"><img src="logo.png" alt="Ape Swingers logo" onerror="this.remove()" style="width:120px;border-radius:24px"><h1>Ape Swingers</h1><b>Update 12</b><p>Enter VR to play the game</p>
+<div id="menu"><img src="logo.png" alt="Ape Swingers logo" onerror="this.remove()" style="width:120px;border-radius:24px"><h1>Ape Swingers</h1><b>Update 14</b><p>Enter VR to play the game</p>
 <div><button data-c="fur">Fur</button><button data-c="hat">Hat</button><button data-c="face">Glasses</button></div>
 <button id="enter" disabled>Checking for headset…</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -958,7 +958,7 @@ for(let x=270;x<=290;x+=5)for(let z=-10;z<=10;z+=5)lamp(x,3.15,z);
 const paint=noise('#d8d2bd',['#e2ddca','#cbc5ae'],4),tiles=noise('#7d8a8f',['#8b999e','#6d797e'],12);
 zone(350,30,paint,tiles,3.4);
 for(const z of[-4,4])for(const x of[-10,0,10])box(350+x,1.7,z,7,3.4,.3,paint);
-for(let x=-14;x<=14;x+=.8)for(const z of[-3.7,3.7])if(Math.abs(((x+15)%10)-5)<3)mesh(new T.BoxGeometry(.7,1.8,.3),x*5&1?0x2f62a8:0x3a76c4,350+x,.9,z);
+for(let x=-14;x<=14;x+=.8)for(const z of[-3.7,3.7])if(Math.abs(((x+15)%10)-5)<3)0;
 for(const s of[-1,1])for(const x of[-10,-2,6]){mesh(new T.BoxGeometry(3,1.2,.08),0x1f4d38,350+x,1.8,s*14.7);
   for(let i=0;i<6;i++)0}
 for(let x=340;x<=360;x+=5)for(const z of[-9,0,9])lamp(x,3.32,z);
@@ -981,22 +981,22 @@ signs8();
 {const OX=350;
 // school details
 {const paintC={},M=c=>paintC[c]||(paintC[c]=new THREE.MeshLambertMaterial({color:c}));
-const bag={};const add=(x,y,z,w,h,d,c)=>(bag[c]||(bag[c]=[])).push([OX+x,y,z,w,h,d]);
+const bag={};let part='Trim';window.partSolids={};window.schoolMeshes=[];const add=(x,y,z,w,h,d,c)=>(bag[c]||(bag[c]=[])).push([OX+x,y,z,w,h,d,part]);
 if(!OX)for(let x=-14;x<15;x++)for(let z=-3;z<4;z++)add(x,.006,z,1,.01,1,(x+z)&1?0xe8e2d0:0x44606b);
 for(const z of[-3.77,3.77]){add(0,2.45,z,29,.14,.06,0x2f62a8);add(0,.08,z,29,.16,.06,0x2b2f36)}
-for(let x=-14;x<=14;x+=.8)if(Math.abs(((x+15)%10)-5)<3)for(const z of[-3.54,3.54]){for(const y of[1.5,1.58,1.66])add(x,y,z,.4,.025,.02,0x1b3d6b);add(x+.22,1,z,.05,.18,.04,0xd9dde2);add(x-.35,.9,z,.03,1.8,.02,0x1b3d6b)}
-for(const s of[-1,1]){for(const x of[-5,5]){add(x-1.55,1.45,s*4,.14,2.9,.5,0x6b3f22);add(x+1.55,1.45,s*4,.14,2.9,.5,0x6b3f22);add(x,2.95,s*4,3.24,.14,.5,0x6b3f22)}
+for(let x=-14;x<=14;x+=.8)if(Math.abs(((x+15)%10)-5)<3)for(const z of[-3.54,3.54]){part='Locker '+x.toFixed(1)+(z>0?' B':' A');for(const y of[1.5,1.58,1.66])add(x,y,z,.4,.025,.02,0x1b3d6b);add(x+.22,1,z,.05,.18,.04,0xd9dde2);add(x-.35,.9,z,.03,1.8,.02,0x1b3d6b)}
+part='Trim';for(const s of[-1,1]){for(const x of[-5,5]){add(x-1.55,1.45,s*4,.14,2.9,.5,0x6b3f22);add(x+1.55,1.45,s*4,.14,2.9,.5,0x6b3f22);add(x,2.95,s*4,3.24,.14,.5,0x6b3f22)}
   for(const x of[-10,-2,6]){add(x,2.45,s*14.68,3.2,.08,.06,0x8a5530);add(x,1.15,s*14.65,3.2,.07,.14,0x8a5530);add(x-.5,1.95,s*14.64,1.2,.04,.02,0xffffff);add(x+.2,1.65,s*14.64,1.8,.04,.02,0xffffff);
-    for(let i=0;i<6;i++){const cx=x-1.5+(i%3)*1.5,cz=s*(8+(i/3|0)*2)-s*.6;add(cx,.42,cz,.45,.06,.42,0xc4232b);add(cx,.7,cz-s*.2,.45,.5,.05,0xc4232b);add(cx,.2,cz,.06,.4,.06,0x444444);add(cx+.1,.74,cz+s*.6,.3,.04,.22,i%2?0x3fae5a:0xffd23f)}}
-  for(let x=-12;x<=12;x+=6)for(const side of[-1,1]){add(side*14.77,2,s*(6+(x+12)/3.5),.05,1.3,1.4,0xffffff);add(side*14.73,2,s*(6+(x+12)/3.5),.03,1.15,1.25,0x8fc7ff)}}
-for(const[x,c]of[[-7,0xff8a1f],[7,0x8b3fd9]]){add(x-3,1.9,-3.76,.9,.7,.03,c);add(x-3,1.9,-3.74,.7,.5,.01,0xfff6d8)}
+    for(let i=0;i<6;i++){const cx=x-1.5+(i%3)*1.5,cz=s*(8+(i/3|0)*2)-s*.6;part='Chair '+cx+' '+cz.toFixed(1);add(cx,.42,cz,.45,.06,.42,0xc4232b);add(cx,.7,cz-s*.2,.45,.5,.05,0xc4232b);add(cx,.2,cz,.06,.4,.06,0x444444);add(cx+.1,.74,cz+s*.6,.3,.04,.22,i%2?0x3fae5a:0xffd23f)}}
+  part='Trim';for(let x=-12;x<=12;x+=6)for(const side of[-1,1]){add(side*14.77,2,s*(6+(x+12)/3.5),.05,1.3,1.4,0xffffff);add(side*14.73,2,s*(6+(x+12)/3.5),.03,1.15,1.25,0x8fc7ff)}}
+part='Trim';for(const[x,c]of[[-7,0xff8a1f],[7,0x8b3fd9]]){add(x-3,1.9,-3.76,.9,.7,.03,c);add(x-3,1.9,-3.74,.7,.5,.01,0xfff6d8)}
 add(0,2.9,-3.74,.6,.6,.05,0x222222);add(0,2.9,-3.71,.5,.5,.02,0xffffff);add(0,2.98,-3.69,.03,.2,.01,0x111111);add(.07,2.9,-3.69,.16,.03,.01,0x111111)
-for(const s of[-1,1])for(const x of[-10,-2,6])for(let i=0;i<6;i++){const dx=x-1.5+(i%3)*1.5,dz=s*(8+(i/3|0)*2);
-  solids.push(new T.Box3(V(OX+dx-.45,0,dz-.3),V(OX+dx+.45,.75,dz+.3)));add(dx,.72,dz,.95,.06,.62,0x8a5530);for(const a of[-.42,.42])for(const b of[-.26,.26])add(dx+a,.35,dz+b,.05,.7,.05,0x9aa0a8)}
-for(let x=-14,n=0;x<=14;x+=.8)if(Math.abs(((x+15)%10)-5)<3)for(const z of[-1,1]){n++;const f=z*3.545;
+for(const s of[-1,1])for(const x of[-10,-2,6])for(let i=0;i<6;i++){const dx=x-1.5+(i%3)*1.5,dz=s*(8+(i/3|0)*2);part='Desk '+dx+' '+dz;
+  const sb=new T.Box3(V(OX+dx-.45,0,dz-.3),V(OX+dx+.45,.75,dz+.3));solids.push(sb);window.partSolids[part]=sb;add(dx,.72,dz,.95,.06,.62,0x8a5530);for(const a of[-.42,.42])for(const b of[-.26,.26])add(dx+a,.35,dz+b,.05,.7,.05,0x9aa0a8)}
+for(let x=-14,n=0;x<=14;x+=.8)if(Math.abs(((x+15)%10)-5)<3)for(const z of[-1,1]){n++;const f=z*3.545;part='Locker '+x.toFixed(1)+(z>0?' B':' A');add(x,.9,z*3.7,.7,1.8,.3,0x3a76c4);
   add(x,.92,f,.62,1.68,.03,n%3?0x4b88d8:0x5a97e3);add(x,1.3,f-z*.02,.22,.11,.01,0xf4f1e6);for(const y of[.24,.31])add(x,y,f-z*.02,.38,.022,.01,0x17345e)}
 const unit=new T.BoxGeometry(1,1,1),dummy=new T.Object3D();
-for(const c in bag){const m=new T.InstancedMesh(unit,mat(+c),bag[c].length);bag[c].forEach(([x,y,z,w,h,d],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)});m.frustumCulled=false;const g=new T.Group();g.add(m);scene.add(g);if(!window.schoolParts)window.schoolParts=[];window.schoolParts.push(g)}
+for(const c in bag){const m=new T.InstancedMesh(unit,mat(+c),bag[c].length);bag[c].forEach(([x,y,z,w,h,d],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)});m.frustumCulled=false;m.userData.tags=bag[c].map(e=>e[6]);window.schoolMeshes.push(m);const g=new T.Group();g.add(m);scene.add(g);if(!window.schoolParts)window.schoolParts=[];window.schoolParts.push(g)}
 }
 }
 // UPDATE 12: wrists, shop, saving, unban
@@ -1065,6 +1065,50 @@ play=(dt,time)=>{
   if(a&&!cheat.FLY){aTime+=dt;if(aTime>1&&!aUsed){aUsed=true;openUnban()}}else{aTime=0;aUsed=false}
 };
 refresh();
+// MAP EDITOR SUPPORT
+pc.name='Computer';wall8.name='Wardrobe';board.name='Leaderboard';ac.name='Ape Camera';
+const mapKey=o=>o.name?'name|'+o.name:(o.geometry?o.geometry.type:'group'+o.children.length)+'|'+o.position.toArray().map(n=>n.toFixed(2))+'|'+JSON.stringify(o.geometry&&o.geometry.parameters||{});
+const movable=o=>(o.isMesh||o.isGroup)&&!o.isInstancedMesh&&o!==rig&&o!==me.g&&!(o.material&&o.material.isShaderMaterial)&&!(window.schoolParts||[]).includes(o);
+function furniture(){
+  const list={};for(const m of window.schoolMeshes||[])m.userData.tags.forEach((tag,i)=>{const M=new T.Matrix4();m.getMatrixAt(i,M);(list[tag]||(list[tag]=[])).push({m,i,M})});
+  for(const tag in list){const c=V();list[tag].forEach(p=>c.add(V().setFromMatrixPosition(p.M)));c.divideScalar(list[tag].length);list[tag].c=c}
+  return list;
+}
+window.__maps=()=>{
+  const root=new T.Group();
+  scene.children.filter(movable).forEach(o=>{const c=o.clone();c.traverse(n=>{n.visible=true;n.userData={}});c.userData={k:mapKey(o)};root.add(c)});
+  const list=furniture(),unit=new T.BoxGeometry(1,1,1);
+  for(const tag in list){const g=new T.Group();g.name=tag;g.position.copy(list[tag].c);g.userData={k:'part|'+tag};
+    list[tag].forEach(p=>{const b=new T.Mesh(unit,p.m.material);p.M.decompose(b.position,b.quaternion,b.scale);b.position.sub(list[tag].c);g.add(b)});root.add(g)}
+  return root.toJSON();
+};
+function textMesh(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='bold 80px sans-serif';g.textAlign='center';g.fillStyle=color||'#ffd23f';g.fillText(text,256,92,500);
+  return new T.Mesh(new T.PlaneGeometry(2,.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,side:2}))}
+(async()=>{
+  if(window.__editor)return;
+  try{
+    const res=await fetch('map.json',{cache:'no-store'});if(!res.ok)return;const d=await res.json();
+    const found={};scene.children.filter(movable).forEach(o=>found[mapKey(o)]=o);
+    const bounds=o=>new T.Box3().setFromObject(o),place=(o,t)=>{o.position.fromArray(t.p);o.rotation.set(...t.r);o.scale.fromArray(t.s);o.updateMatrixWorld(true)};
+    const local=t=>new T.Matrix4().compose(V(...t.p),new T.Quaternion().setFromEuler(new T.Euler(...t.r)),V(...t.s)),gone=new T.Matrix4().makeScale(0,0,0);
+    const list=furniture(),parts={};
+    for(const e of d.edits){
+      const path=e.path||[];
+      if(e.k.startsWith('part|')){const tag=e.k.slice(5),x=parts[tag]||(parts[tag]={kids:{}});if(path.length)x.kids[path[0]]=e;else x.all=e;continue}
+      const top=found[e.k];if(!top)continue;let o=top;for(const i of path)o=o&&o.children[i];if(!o)continue;
+      const old=o===top&&o.isMesh?bounds(o):null,i=old?solids.findIndex(s=>s.min.distanceTo(old.min)<.01&&s.max.distanceTo(old.max)<.01):-1;
+      place(o,e);if(e.del){o.visible=false;o.traverse(n=>{const u=UI.indexOf(n);if(u>=0)UI.splice(u,1)})}if(i>=0){if(e.del)solids.splice(i,1);else solids[i]=bounds(o)}
+    }
+    for(const tag in parts){const items=list[tag],x=parts[tag];if(!items)continue;const c=items.c,G=x.all?local(x.all):new T.Matrix4().makeTranslation(c.x,c.y,c.z);
+      items.forEach((p,n)=>{const k=x.kids[n],L=k?local(k):p.M.clone().premultiply(new T.Matrix4().makeTranslation(-c.x,-c.y,-c.z));
+        p.m.setMatrixAt(p.i,x.all&&x.all.del||k&&k.del?gone:new T.Matrix4().multiplyMatrices(G,L));p.m.instanceMatrix.needsUpdate=true});
+      const s=(window.partSolids||{})[tag];if(s&&x.all){if(x.all.del)solids.splice(solids.indexOf(s),1);else s.applyMatrix4(new T.Matrix4().makeTranslation(-c.x,-c.y,-c.z).premultiply(G))}}
+    if(d.objects.some(t=>t.asset))await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';s.onload=ok;s.onerror=no;document.body.appendChild(s)});
+    const models={};for(const id in d.assets)models[id]=await new Promise((ok,no)=>new T.GLTFLoader().parse(Uint8Array.from(atob(d.assets[id]),c=>c.charCodeAt(0)).buffer,'',g=>ok(g.scene),no));
+    const geo={box:()=>new T.BoxGeometry(1,1,1),sphere:()=>new T.SphereGeometry(.5,24,16),cylinder:()=>new T.CylinderGeometry(.5,.5,1,24)};
+    for(const t of d.objects){const o=t.text!=null?textMesh(t.text,t.color):t.asset?models[t.asset].clone():new T.Mesh(geo[t.shape](),mat(0x8b9098));place(o,t);scene.add(o);if(t.solid)solids.push(bounds(o))}
+  }catch(e){console.warn('map.json not loaded',e)}
+})();
 const clock=new T.Clock();
 renderer.setAnimationLoop((t,frame)=>{
   readHands(frame);
