@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ape Swingers Update 15</title>
+<title>Ape Swingers Update 16</title>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 body{margin:0;overflow:hidden;background:#141a3d;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -10,7 +10,7 @@ input{font-size:16px;padding:8px;width:38%;border-radius:12px;border:0}
 button{font:20px "Luckiest Guy",Impact,sans-serif;border:0;border-radius:30px;padding:12px 22px;margin:4px;background:#fff;color:#141a3d}
 #enter{background:#ffd23f;font-size:30px}
 </style><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"></head><body>
-<div id="menu"><img src="logo.png" alt="Ape Swingers logo" onerror="this.remove()" style="width:120px;border-radius:24px"><h1>Ape Swingers</h1><b>Update 14</b><p>Enter VR to play the game</p>
+<div id="menu"><img src="logo.png" alt="Ape Swingers logo" onerror="this.remove()" style="width:120px;border-radius:24px"><h1>Ape Swingers</h1><b>Update 16</b><p>Enter VR to play the game</p>
 <div><button data-c="fur">Fur</button><button data-c="hat">Hat</button><button data-c="face">Glasses</button></div>
 <button id="enter" disabled>Checking for headset…</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -741,7 +741,7 @@ play=(dt,time)=>{
   for(const id in others)others[id].a.g.visible=others[id].tag.visible=!muted[id];
   if(!staff()){modMenu.visible=banMenu.visible=false;for(const k in cheat)cheat[k]=false}
   if(cheat.SPEED)boost=1;
-  if(mobile&&cheat.FLY&&jump)vel.y=5;
+  if(mobile&&cheat.FLY&&down.Space)vel.y=5;
   let a=false;
   if(renderer.xr.isPresenting)for(const s of renderer.xr.getSession().inputSources)if(s.gamepad){
     const p=!!s.gamepad.buttons[4]?.pressed;
@@ -1117,6 +1117,7 @@ const downSign=new T.Group();downSign.name='Servers Down Screen';downSign.positi
 mesh(new T.PlaneGeometry(2.6,2.3),new T.MeshBasicMaterial({color:0x000000}),0,0,0,downSign);
 for(const[x,y,w,h]of[[0,1.21,2.84,.12],[0,-1.21,2.84,.12],[-1.36,0,.12,2.3],[1.36,0,.12,2.3]])mesh(new T.BoxGeometry(w,h,.1),0x8b6f16,x,y,0,downSign);
 ['SERVERS ARE DOWN','NEW UPDATE SOON','SPECIAL EVENT'].forEach((words,i)=>{const line=textMesh(words);line.position.set(0,.45-i*.45,.06);downSign.add(line)});
+$('jp').addEventListener('pointerdown',()=>down.Space=true);addEventListener('pointerup',e=>{if(e.target===$('jp'))down.Space=false});
 const clock=new T.Clock();
 renderer.setAnimationLoop((t,frame)=>{
   readHands(frame);
